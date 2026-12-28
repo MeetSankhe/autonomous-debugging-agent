@@ -1,0 +1,15 @@
+app:
+  name: "Autonomous Software Debugging and Repair Agent"
+  version: "0.1.0"
+  environment: "development"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  log_to_file: false
+  log_dir: "logs"
+
+workflow:
+  max_repair_attempts: 3
+  sandbox_timeout_seconds: 60
