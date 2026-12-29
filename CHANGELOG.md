@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.2.0] - 2026-12-29
+### Added
+- Structured repository metadata models (`analysis/models.py`: `FileCategory`, `FileInfo`, `RepositoryMetadata`).
+- Repository scanner (`analysis/repository_scanner.py`) supporting local directories and safe ZIP archive extraction.
+- Path-traversal (`PathTraversalError`) and corrupt-archive (`MalformedArchiveError`) protections.
+- Programming language detection, source/test/config/dependency classification, and directory/extension/size exclusions.
+- Unit tests for repository scanning (`tests/test_repository_scanner.py`).
+
 ## [v0.1.0] - 2026-12-28
 ### Added
 - Initialized Git repository and Python virtual environment setup.
