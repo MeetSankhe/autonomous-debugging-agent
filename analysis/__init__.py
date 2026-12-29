@@ -1,1 +1,21 @@
-"""Repository and code analysis package (populated in Phases 2-5)."""
+"""Repository and code analysis package."""
+
+from analysis.models import FileCategory, FileInfo, RepositoryMetadata
+from analysis.repository_scanner import (
+    InvalidRepositoryError,
+    MalformedArchiveError,
+    PathTraversalError,
+    RepositoryScanner,
+    RepositoryScannerError,
+)
+
+__all__ = [
+    "FileCategory",
+    "FileInfo",
+    "InvalidRepositoryError",
+    "MalformedArchiveError",
+    "PathTraversalError",
+    "RepositoryMetadata",
+    "RepositoryScanner",
+    "RepositoryScannerError",
+]
