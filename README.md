@@ -12,14 +12,11 @@ Traditional software debugging requires developers to manually explore unfamilia
 
 ## Current Implementation Status
 
-**Phase 1 (Project Foundation — `v0.1.0`)** is currently implemented:
-- Initial modular directory structure (`agents/`, `analysis/`, `ml/`, `execution/`, `backend/`, `frontend/`, `tests/`, `benchmarks/`, `configs/`, `examples/`, `docs/`).
-- Dependency management (`requirements.txt`, `pyproject.toml`).
-- YAML + Pydantic environment-aware configuration (`configs/settings.py`, `configs/default.yaml`, `.env.example`).
-- Centralized console and rotating file logging (`configs/logging_config.py`).
-- Initial foundation test suite (`tests/test_foundation.py`).
+**Phase 2 (Repository Scanner — `v0.2.0`)** is currently implemented on top of Phase 1:
+- **Phase 1 (Project Foundation):** Modular directory structure (`agents/`, `analysis/`, `ml/`, `execution/`, `backend/`, `frontend/`, `tests/`, `benchmarks/`, `configs/`, `examples/`, `docs/`), dependency management (`requirements.txt`, `pyproject.toml`), YAML + Pydantic settings (`configs/settings.py`), centralized logging (`configs/logging_config.py`), and foundation tests.
+- **Phase 2 (Repository Scanner):** Local directory and safe ZIP archive scanning (`analysis/repository_scanner.py`, `analysis/models.py`), path-traversal and malformed-archive protection, language detection, source/test/config/dependency file classification, configurable directory/extension/size exclusions, and unit tests (`tests/test_repository_scanner.py`).
 
-> **Note:** Specialized agents, code parsing, semantic search, sandbox execution, UI, and benchmarking are planned across Phases 2–12 and are not yet implemented.
+> **Note:** Code parsing (AST/Tree-sitter), semantic search, dependency graphs, specialized agents, sandbox execution, UI, and benchmarking are planned across Phases 3–12 and are not yet implemented.
 
 ---
 
@@ -87,15 +84,15 @@ Copy-Item .env.example .env
 
 ## Limitations (Current Phase)
 
-- Only the Phase 1 foundation (structure, configuration, logging, and foundation tests) is implemented.
-- Repository scanning, AST parsing, ML embeddings, agent workflows, Docker sandboxing, and UI are not yet implemented.
+- Only Phase 1 (foundation) and Phase 2 (repository scanner) are implemented.
+- AST/Tree-sitter parsing, ML embeddings, dependency graphs, agent workflows, Docker sandboxing, and UI are not yet implemented.
 
 ---
 
 ## Development Roadmap
 
 1. **Phase 1:** Project Foundation (`v0.1.0`) — *Completed*
-2. **Phase 2:** Repository Scanner (`v0.2.0`)
+2. **Phase 2:** Repository Scanner (`v0.2.0`) — *Completed*
 3. **Phase 3:** Code Parsing and Understanding (`v0.3.0`)
 4. **Phase 4:** Semantic Code Search (`v0.4.0`)
 5. **Phase 5:** Dependency and Call Graph (`v0.5.0`)
