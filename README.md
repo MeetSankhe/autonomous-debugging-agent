@@ -12,11 +12,12 @@ Traditional software debugging requires developers to manually explore unfamilia
 
 ## Current Implementation Status
 
-**Phase 2 (Repository Scanner — `v0.2.0`)** is currently implemented on top of Phase 1:
-- **Phase 1 (Project Foundation):** Modular directory structure (`agents/`, `analysis/`, `ml/`, `execution/`, `backend/`, `frontend/`, `tests/`, `benchmarks/`, `configs/`, `examples/`, `docs/`), dependency management (`requirements.txt`, `pyproject.toml`), YAML + Pydantic settings (`configs/settings.py`), centralized logging (`configs/logging_config.py`), and foundation tests.
-- **Phase 2 (Repository Scanner):** Local directory and safe ZIP archive scanning (`analysis/repository_scanner.py`, `analysis/models.py`), path-traversal and malformed-archive protection, language detection, source/test/config/dependency file classification, configurable directory/extension/size exclusions, and unit tests (`tests/test_repository_scanner.py`).
+**Phase 3 (Code Parsing and Understanding — `v0.3.0`)** is currently implemented on top of Phases 1–2:
+- **Phase 1 (Project Foundation):** Modular directory structure, dependency management (`requirements.txt`, `pyproject.toml`), YAML + Pydantic settings (`configs/settings.py`), centralized logging (`configs/logging_config.py`), and foundation tests.
+- **Phase 2 (Repository Scanner):** Local directory and safe ZIP archive scanning (`analysis/repository_scanner.py`, `analysis/models.py`), path-traversal and malformed-archive protection, language detection, file categorization, and exclusions.
+- **Phase 3 (Code Parsing and Understanding):** Python AST parsing (`analysis/ast_parser.py`, `analysis/code_models.py`) extracting functions, async functions, methods, classes, bases, decorators, docstrings, parameters, imports, call sites, and source locations into a searchable `CodeStructureIndex`, with graceful handling of syntax errors, read errors, and unsupported languages (`tests/test_ast_parser.py`).
 
-> **Note:** Code parsing (AST/Tree-sitter), semantic search, dependency graphs, specialized agents, sandbox execution, UI, and benchmarking are planned across Phases 3–12 and are not yet implemented.
+> **Note:** Semantic code search, dependency graphs, specialized agents, sandbox execution, UI, and benchmarking are planned across Phases 4–12 and are not yet implemented.
 
 ---
 
@@ -84,8 +85,9 @@ Copy-Item .env.example .env
 
 ## Limitations (Current Phase)
 
-- Only Phase 1 (foundation) and Phase 2 (repository scanner) are implemented.
-- AST/Tree-sitter parsing, ML embeddings, dependency graphs, agent workflows, Docker sandboxing, and UI are not yet implemented.
+- Only Phases 1–3 (foundation, repository scanner, and Python AST code parser) are implemented.
+- Non-Python AST/Tree-sitter parsing is not yet implemented (non-Python files are marked `unsupported` rather than parsed).
+- Semantic code search, dependency graphs, agent workflows, Docker sandboxing, and UI are not yet implemented.
 
 ---
 
@@ -93,7 +95,7 @@ Copy-Item .env.example .env
 
 1. **Phase 1:** Project Foundation (`v0.1.0`) — *Completed*
 2. **Phase 2:** Repository Scanner (`v0.2.0`) — *Completed*
-3. **Phase 3:** Code Parsing and Understanding (`v0.3.0`)
+3. **Phase 3:** Code Parsing and Understanding (`v0.3.0`) — *Completed*
 4. **Phase 4:** Semantic Code Search (`v0.4.0`)
 5. **Phase 5:** Dependency and Call Graph (`v0.5.0`)
 6. **Phase 6:** Bug Investigation Agent (`v0.6.0`)
