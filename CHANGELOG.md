@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.3.0] - 2026-12-30
+### Added
+- Structured code models (`analysis/code_models.py`: `SourceLocation`, `ParameterInfo`, `ImportInfo`, `CallInfo`, `FunctionInfo`, `ClassInfo`, `ParsedFile`, `ParseErrorInfo`, `ParseStatus`, `CodeStructureIndex`).
+- Python AST parser (`analysis/ast_parser.py`: `PythonASTParser`) extracting functions, async functions, methods, classes, bases, decorators, docstrings, parameter kinds/defaults/annotations, imports, scope-isolated calls, and source locations.
+- Repository-level `CodeStructureExtractor` integrating with `RepositoryScanner` and `RepositoryMetadata` with graceful handling of syntax errors, read errors, and unsupported languages.
+- Unit and integration tests (`tests/test_ast_parser.py`).
+
 ## [v0.2.0] - 2026-12-29
 ### Added
 - Structured repository metadata models (`analysis/models.py`: `FileCategory`, `FileInfo`, `RepositoryMetadata`).
