@@ -13,3 +13,10 @@ logging:
 workflow:
   max_repair_attempts: 3
   sandbox_timeout_seconds: 60
+
+search:
+  model_name: "microsoft/codebert-base"
+  device: "cpu"
+  max_length: 256
+  batch_size: 8
+  default_top_k: 5
