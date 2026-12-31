@@ -37,6 +37,16 @@ class WorkflowSettings(BaseModel):
     sandbox_timeout_seconds: int = Field(default=60, ge=5, le=3600)
 
 
+class SearchSettings(BaseModel):
+    """Semantic code search and embedding model configuration."""
+
+    model_name: str = "microsoft/codebert-base"
+    device: str = "cpu"
+    max_length: int = Field(default=256, ge=16, le=512)
+    batch_size: int = Field(default=8, ge=1, le=128)
+    default_top_k: int = Field(default=5, ge=1, le=100)
+
+
 class Settings(BaseSettings):
     """Root application settings combining YAML defaults and environment overrides."""
 
@@ -49,6 +59,7 @@ class Settings(BaseSettings):
     app: AppSettings = Field(default_factory=AppSettings)
     logging: LoggingSettings = Field(default_factory=LoggingSettings)
     workflow: WorkflowSettings = Field(default_factory=WorkflowSettings)
+    search: SearchSettings = Field(default_factory=SearchSettings)
 
     # Optional environment overrides
     app_env: str | None = None
@@ -57,6 +68,8 @@ class Settings(BaseSettings):
     log_dir: str | None = None
     max_repair_attempts: int | None = None
     sandbox_timeout_seconds: int | None = None
+    embedding_model_name: str | None = None
+    embedding_device: str | None = None
 
     # Optional LLM provider credentials (never hardcoded)
     openai_api_key: str | None = None
@@ -77,6 +90,10 @@ class Settings(BaseSettings):
             self.workflow.max_repair_attempts = self.max_repair_attempts
         if self.sandbox_timeout_seconds is not None:
             self.workflow.sandbox_timeout_seconds = self.sandbox_timeout_seconds
+        if self.embedding_model_name is not None:
+            self.search.model_name = self.embedding_model_name
+        if self.embedding_device is not None:
+            self.search.device = self.embedding_device
 
 
 def load_yaml_config(config_path: Path | None = None) -> dict[str, Any]:
