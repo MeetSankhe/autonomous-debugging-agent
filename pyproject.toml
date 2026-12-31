@@ -10,7 +10,8 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = "-v --tb=short"
+# --capture=sys avoids Windows faiss-cpu DLL init error (0xc0000008) under fd capture
+addopts = "-v --tb=short --capture=sys"
 
 [tool.ruff]
 line-length = 100
