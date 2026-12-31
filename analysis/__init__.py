@@ -1,6 +1,14 @@
 """Repository and code analysis package."""
 
 from analysis.ast_parser import CodeStructureExtractor, PythonASTParser
+from analysis.code_indexer import (
+    CodeIndexError,
+    EmptyIndexError,
+    IndexedCodeChunk,
+    IndexPersistenceError,
+    SearchResult,
+    SemanticCodeIndex,
+)
 from analysis.code_models import (
     CallInfo,
     ClassInfo,
@@ -25,12 +33,16 @@ from analysis.repository_scanner import (
 __all__ = [
     "CallInfo",
     "ClassInfo",
+    "CodeIndexError",
     "CodeStructureExtractor",
     "CodeStructureIndex",
+    "EmptyIndexError",
     "FileCategory",
     "FileInfo",
     "FunctionInfo",
     "ImportInfo",
+    "IndexPersistenceError",
+    "IndexedCodeChunk",
     "InvalidRepositoryError",
     "MalformedArchiveError",
     "ParameterInfo",
@@ -42,5 +54,7 @@ __all__ = [
     "RepositoryMetadata",
     "RepositoryScanner",
     "RepositoryScannerError",
+    "SearchResult",
+    "SemanticCodeIndex",
     "SourceLocation",
 ]
