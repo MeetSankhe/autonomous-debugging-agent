@@ -12,13 +12,14 @@ Traditional software debugging requires developers to manually explore unfamilia
 
 ## Current Implementation Status
 
-**Phase 4 (Semantic Code Search — `v0.4.0`)** is currently implemented on top of Phases 1–3:
+**Phase 5 (Dependency and Call Graph — `v0.5.0`)** is currently implemented on top of Phases 1–4:
 - **Phase 1 (Project Foundation):** Modular directory structure, dependency management (`requirements.txt`, `pyproject.toml`), YAML + Pydantic settings (`configs/settings.py`), centralized logging (`configs/logging_config.py`), and foundation tests.
 - **Phase 2 (Repository Scanner):** Local directory and safe ZIP archive scanning (`analysis/repository_scanner.py`, `analysis/models.py`), path-traversal and malformed-archive protection, language detection, file categorization, and exclusions.
 - **Phase 3 (Code Parsing and Understanding):** Python AST parsing (`analysis/ast_parser.py`, `analysis/code_models.py`) extracting functions, async functions, methods, classes, bases, decorators, docstrings, parameters, imports, call sites, and source locations into a searchable `CodeStructureIndex`.
 - **Phase 4 (Semantic Code Search):** Pretrained code embedding interface (`ml/embeddings.py`: `CodeBERTEmbedder` supporting `microsoft/codebert-base` and `microsoft/graphcodebert-base`, plus deterministic offline baseline `TokenHashEmbedder`), FAISS `IndexFlatIP` vector index with persistence and deterministic tie-breaking (`analysis/code_indexer.py`: `SemanticCodeIndex`), retrieval evaluation metrics (`ml/evaluation.py`: Top-1, Top-k, MRR), search config (`configs/default.yaml`, `configs/settings.py`), and unit/integration tests (`tests/test_semantic_search.py`).
+- **Phase 5 (Dependency and Call Graph):** NetworkX directed graph (`analysis/dependency_graph.py`) with module, class, and function nodes; import, definition, and resolved call edges; caller/callee traversal; semantic-search result expansion; stable JSON export; and diagnostics for unresolved imports and calls. The graph is built from the Phase 3 Python `CodeStructureIndex` and is covered by `tests/test_dependency_graph.py`.
 
-> **Note:** Dependency/call graphs, specialized agents, sandbox execution, UI, and full benchmarking are planned across Phases 5–12 and are not yet implemented.
+> **Note:** Specialized agents, sandbox execution, the developer UI, and full benchmarking are planned across Phases 6–12 and are not yet implemented.
 
 ---
 
@@ -41,7 +42,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PRD.md](docs/PRD.md), an
 - **Language:** Python 3.11+ (tested on Python 3.13 on Windows)
 - **Configuration & Validation:** Pydantic, pydantic-settings, PyYAML, python-dotenv
 - **Testing & Linting:** Pytest, Ruff
-- **Planned Core Stack:** LangGraph, PyTorch, Hugging Face Transformers (CodeBERT/GraphCodeBERT), Tree-sitter, NetworkX, FAISS, Docker, FastAPI, Streamlit, SQLite
+- **Core Stack:** NetworkX, PyTorch, Hugging Face Transformers (CodeBERT/GraphCodeBERT), FAISS. Planned components include LangGraph, Tree-sitter, Docker, FastAPI, Streamlit, and SQLite.
 
 ---
 
@@ -86,10 +87,11 @@ Copy-Item .env.example .env
 
 ## Limitations (Current Phase)
 
-- Only Phases 1–4 (foundation, repository scanner, Python AST code parser, and semantic code search) are implemented.
+- Phases 1–5 (foundation, repository scanner, Python AST code parser, semantic code search, and dependency/call graph) are implemented.
 - Non-Python AST/Tree-sitter parsing is not yet implemented (non-Python files are marked `unsupported`).
 - Pretrained `microsoft/codebert-base` weights have not yet been downloaded or benchmarked live in this environment; unit tests verify `CodeBERTEmbedder` with a deterministic encoder stub and verify FAISS end-to-end retrieval with the `TokenHashEmbedder` lexical baseline.
-- Dependency graphs, agent workflows, Docker sandboxing, and UI are not yet implemented.
+- The graph resolves static relationships found in Python AST data. Dynamic dispatch, runtime imports, and external or ambiguous symbols remain unresolved diagnostics.
+- Agent workflows, Docker sandboxing, and UI are not yet implemented.
 
 ---
 
@@ -99,7 +101,7 @@ Copy-Item .env.example .env
 2. **Phase 2:** Repository Scanner (`v0.2.0`) — *Completed*
 3. **Phase 3:** Code Parsing and Understanding (`v0.3.0`) — *Completed*
 4. **Phase 4:** Semantic Code Search (`v0.4.0`) — *Completed*
-5. **Phase 5:** Dependency and Call Graph (`v0.5.0`)
+5. **Phase 5:** Dependency and Call Graph (`v0.5.0`) — *Completed*
 6. **Phase 6:** Bug Investigation Agent (`v0.6.0`)
 7. **Phase 7:** Patch Generation Agent (`v0.7.0`)
 8. **Phase 8:** Code Review Agent (`v0.8.0`)
