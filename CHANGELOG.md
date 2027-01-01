@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.5.0] - 2027-01-01
+### Added
+- NetworkX dependency graph builder (`analysis/dependency_graph.py`) with module, class, and function nodes and import, definition, and resolved call relationships.
+- Deterministic caller/callee traversal, graph JSON export, unresolved reference diagnostics, and related-code expansion from semantic search results.
+- Public dependency graph models and helpers exported through `analysis`.
+- Phase 5 graph construction, relationship, traversal, export, and semantic search integration tests (`tests/test_dependency_graph.py`).
+
 ## [v0.4.0] - 2026-12-31
 ### Added
 - Phase 4 ML dependencies in `requirements.txt` (`numpy`, `faiss-cpu`, `torch`, `transformers`).
