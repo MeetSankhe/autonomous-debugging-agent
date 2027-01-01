@@ -21,6 +21,18 @@ from analysis.code_models import (
     ParseStatus,
     SourceLocation,
 )
+from analysis.dependency_graph import (
+    DependencyGraph,
+    DependencyGraphBuilder,
+    GraphEdge,
+    GraphNode,
+    RelatedCode,
+    UnresolvedReference,
+    build_dependency_graph,
+    class_node_id,
+    function_node_id,
+    module_node_id,
+)
 from analysis.models import FileCategory, FileInfo, RepositoryMetadata
 from analysis.repository_scanner import (
     InvalidRepositoryError,
@@ -36,10 +48,14 @@ __all__ = [
     "CodeIndexError",
     "CodeStructureExtractor",
     "CodeStructureIndex",
+    "DependencyGraph",
+    "DependencyGraphBuilder",
     "EmptyIndexError",
     "FileCategory",
     "FileInfo",
     "FunctionInfo",
+    "GraphEdge",
+    "GraphNode",
     "ImportInfo",
     "IndexPersistenceError",
     "IndexedCodeChunk",
@@ -54,7 +70,13 @@ __all__ = [
     "RepositoryMetadata",
     "RepositoryScanner",
     "RepositoryScannerError",
+    "RelatedCode",
     "SearchResult",
     "SemanticCodeIndex",
     "SourceLocation",
+    "UnresolvedReference",
+    "build_dependency_graph",
+    "class_node_id",
+    "function_node_id",
+    "module_node_id",
 ]
