@@ -10,6 +10,9 @@ faiss-cpu>=1.8,<2.0
 torch>=2.2,<3.0
 transformers>=4.40,<6.0
 
+# Phase 5: Dependency and Call Graph
+networkx>=3.2,<4.0
+
 # Testing & code quality
 pytest>=8.0,<9.0
 ruff>=0.4,<1.0
